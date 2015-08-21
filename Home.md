@@ -7,7 +7,7 @@ This example will show you how to use SINGA to run an RBM + Autoencoder model us
 # Data Preparation
 We will use the handwritten digits data set [MNIST] (http://yann.lecun.com/exdb/mnist/) in our example. Go to the example/rbm/ folder for preparing the dataset. There should be a makefile example called Makefile.example in the folder. Run the command cp Makefile.example Makefile to generate the makefile. Then run the command make download and make create in the current folder to download mnist dataset and prepare for the training and testing datashard. (More details can be found [here] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/data/))
 
-# Set Job configuration
+# Job configuration
 This example consists of two stages: pre-training and fine-tuning. In the pre-training stage, we define 4 RBM models. 
 
 ## Pre-training Stage
