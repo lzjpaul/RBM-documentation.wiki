@@ -100,6 +100,11 @@ Step3: Configure a 500X250 RBM model (RBM2, Figure 3) and load the checkpoint of
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM2.PNG" align="center" width="300px"/>
 <span><strong>Figure 3. RBM2</strong></span>
 
+Step4: Configure a 250X30 RBM model (RBM3, Figure 4) and load the checkpoint of RBM2 from "/data/zhaojing/checkpoint/rbm2/checkpoint/step6000-worker0.bin" by configuring checkpoint. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm3/" by configuring workspace. But for RBM3 model, it is a linear RBM, so we add a “gaussian” filed in the RBMHid layer and it has a much smaller learning rate.
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM3.PNG" align="center" width="300px"/>
+<span><strong>Figure 4. RBM3</strong></span>
+
+
 ### Linear RBM Layer Configuration
     layer{
       name: "RBMHid"
@@ -131,10 +136,6 @@ Step3: Configure a 500X250 RBM model (RBM2, Figure 3) and load the checkpoint of
           type: kFixed
         }
     }
-
-Step4: Configure a 250X30 RBM model (RBM3, Figure 4) and load the checkpoint of RBM2 from "/data/zhaojing/checkpoint/rbm2/checkpoint/step6000-worker0.bin" by configuring checkpoint. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm3/" by configuring workspace. But for RBM3 model, it is a linear RBM, so we add a “gaussian” filed in the RBMHid layer and it has a much smaller learning rate.
-<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM3.PNG" align="center" width="300px"/>
-<span><strong>Figure 4. RBM3</strong></span>
 
 
 ### TrainOneBatch() Function Configuration
