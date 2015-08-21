@@ -157,6 +157,8 @@ Some important fields of the autoencoder configuration file are shown below. The
 ### TrainOneBatch() Function Configuration
     alg: kBP
 1. Step1: Configure an auto encoder with 7 hidden layers (Figure 5). Load the checkpoints of previous 4 RBM models and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/A1.PNG" align="center" width="300px"/>
+<span><strong>Figure 5. RBM1</strong></span>
 
 # Visualization Results
 Figure (a) visualizes sample columns of the weight matrix of RBM0, We can see the Gabor-like filters are learned. Figure (b) depicts the features extracted from the top-layer of the auto-encoder, wherein one point represents one image. Different colors represent different digits. We can see that most images are well clustered according to the ground truth.
