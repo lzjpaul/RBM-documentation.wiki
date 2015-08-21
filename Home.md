@@ -8,11 +8,11 @@ This example will show you how to use SINGA to run an RBM + Autoencoder model us
 We will use the handwritten digits data set [MNIST] (http://yann.lecun.com/exdb/mnist/) in our example. Go to the example/rbm/ folder for preparing the dataset. There should be a makefile example called Makefile.example in the folder. Run the command cp Makefile.example Makefile to generate the makefile. Then run the command make download and make create in the current folder to download mnist dataset and prepare for the training and testing datashard. (More details can be found [here] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/data/))
 
 # Set Job configuration
-This example consists of two stages: pre-training and fine-tuning. In the pre-training stage, we define 4 RBM models. For the first 3 RBM models, the activation probabilities of the hidden units will be used as the visible units of higher level RBM. In the fine-tuning stage, these 4 RBMs are “unfolded” to form encoder and decoder networks that initially use the same weights. 
+This example consists of two stages: pre-training and fine-tuning. In the pre-training stage, we define 4 RBM models. 
 
 ## Pre-training Stage
 
-Step1: Configure a 784X1000 RBM model (RBM0, Figure 1) and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace.
+Step1: Configure a 784X1000 RBM model (RBM0, Figure 1) and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace. For the first 3 RBM models, the activation probabilities of the hidden units will be used as the visible units of higher level RBM. 
 
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM0.PNG" align="center" width="300px"/>
 <span><strong>Figure 1. RBM0</strong></span>
@@ -93,6 +93,14 @@ For other configuration choices, please refer to [here](http://wangwei-pc.d1.com
       }
     }
 
+### TrainOneBatch() Function Configuration
+    alg: kCD
+
+Refer to [here](http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/train-one-batch/) for more information on different TrainOneBatch() functions.
+
+### Run Training 
+    ./bin/singa-run.sh -conf=examples/rbm/job.conf
+
 Step2: Configure a 1000X500 RBM model (RBM1, Figure 2) and load the checkpoint of RBM0 from "/data/zhaojing/checkpoint/rbm0/checkpoint/step6000-worker0.bin" by configuring checkpoint_path. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm1/" by configuring workspace.
 
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM1.PNG" align="center" width="300px"/>
@@ -142,16 +150,10 @@ Step4: Configure a 250X30 RBM model (RBM3, Figure 4) and load the checkpoint of 
     }
 
 
-### TrainOneBatch() Function Configuration
-    alg: kCD
-
-Refer to [here](http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/train-one-batch/) for more information on different TrainOneBatch() functions.
-
-### Run Training 
-    ./bin/singa-run.sh -conf=examples/rbm/job.conf
-
 
 ## Fine-Tuning Stage
+In the fine-tuning stage, the 4 RBMs are “unfolded” to form encoder and decoder networks that initially use the same weights. 
+
 Step1: Configure an auto encoder with 7 hidden layers (Figure 5). Load the checkpoints of previous 4 RBM models and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace
 
 Some important fields of the autoencoder configuration file are shown below. The algorithm we choose is [back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/). We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate.
