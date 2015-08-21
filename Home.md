@@ -5,7 +5,7 @@ This example will show you how to use SINGA to run an RBM + Autoencoder model us
 
 
 # Data Preparation
-We will use the handwritten digits data set MNIST in our example [2]. Go to the example/rbm/ folder for preparing the dataset. There should be a makefile example called Makefile.example in the folder. Run the command cp Makefile.example Makefile to generate the makefile. Then run the command make download and make create in the current folder to download mnist dataset and prepare for the training and testing datashard. (Add a link to data shard preparation.)
+We will use the handwritten digits data set MNIST in our example [2]. Go to the example/rbm/ folder for preparing the dataset. There should be a makefile example called Makefile.example in the folder. Run the command cp Makefile.example Makefile to generate the makefile. Then run the command make download and make create in the current folder to download mnist dataset and prepare for the training and testing datashard. (More details can be found [here] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/data/))
 
 # Set Job configuration
 This example consists of two stages: pre-training and fine-tuning. In the pre-training stage, we define 4 RBM models. (Add a link to data shard preparation.)  For the first 3 RBM models, the activation probabilities of the hidden units will be used as the visible units of higher level RBM. In the fine-tuning stage, these 4 RBMs are “unfolded” to form encoder and decoder networks that initially use the same weights. 
@@ -18,7 +18,15 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
 * The workspace defines the path where this model’s checkpoint is stored and checkpoint_path defines the path where checkpoint is loaded. (Add a link to checkpoint.)
 * For RBM model, the weight matrix is shared by,RBMVis and RBMHid layers. We use “share_from” to denote the shared matrix.
 
-### Define your own record. 
+### Updater Configuration
+
+### Checkpoint Configuration 
+### Cluster Configuration
+### RBM Layer Configuration
+### Linear RBM Layer Configuration
+### Linear RBM Updater Configuration
+### TrainOneBatch() Function Configuration
+### Run Training
     package singa;
 
     import "common.proto";  // Record message for SINGA is defined
