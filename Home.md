@@ -1,19 +1,19 @@
 
 # **Overview**
 
-This example will show you how to use SINGA to run an RBM + Autoencoder model using MNIST dataset. RBM model is a representative model for energy models [1]. In this example, we use deep autoencoder to reduce the dimensionality of data. RBM model is used here to initialize the weights of deep autoencoder.
+This example will show you how to use SINGA to run an RBM + Autoencoder model using MNIST dataset. RBM model is a representative model for [energy models] (http://www.cs.toronto.edu/~hinton/science.pdf). In this example, we use deep autoencoder to reduce the dimensionality of data. RBM model is used here to initialize the weights of deep autoencoder.
 
 
 # Data Preparation
-We will use the handwritten digits data set MNIST in our example [2]. Go to the example/rbm/ folder for preparing the dataset. There should be a makefile example called Makefile.example in the folder. Run the command cp Makefile.example Makefile to generate the makefile. Then run the command make download and make create in the current folder to download mnist dataset and prepare for the training and testing datashard. (More details can be found [here] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/data/))
+We will use the handwritten digits data set [MNIST] (http://yann.lecun.com/exdb/mnist/) in our example. Go to the example/rbm/ folder for preparing the dataset. There should be a makefile example called Makefile.example in the folder. Run the command cp Makefile.example Makefile to generate the makefile. Then run the command make download and make create in the current folder to download mnist dataset and prepare for the training and testing datashard. (More details can be found [here] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/data/))
 
 # Set Job configuration
-This example consists of two stages: pre-training and fine-tuning. In the pre-training stage, we define 4 RBM models. (Add a link to data shard preparation.)  For the first 3 RBM models, the activation probabilities of the hidden units will be used as the visible units of higher level RBM. In the fine-tuning stage, these 4 RBMs are “unfolded” to form encoder and decoder networks that initially use the same weights. 
+This example consists of two stages: pre-training and fine-tuning. In the pre-training stage, we define 4 RBM models. For the first 3 RBM models, the activation probabilities of the hidden units will be used as the visible units of higher level RBM. In the fine-tuning stage, these 4 RBMs are “unfolded” to form encoder and decoder networks that initially use the same weights. 
 
 ## Pre-training Stage
-Some important fields of the RBM Layer (Add a link to layer desrciption) configuration file are shown below. The algorithm we choose is contrastive divergence (kCD). (Add a link to Contrastive Divergence.)
+Some important fields of the RBM Layer configuration file are shown below  ([more details for layers](http://singa.incubator.apache.org/docs/layer.html)). The algorithm we choose is [contrastive divergence (kCD)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/).
 
-* For updater, we use momentum and weight decay, SGD algorithm with fixed learning rate. (Add a link to updater)
+* For [updater] (http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/updater/), we use momentum and weight decay, SGD algorithm with fixed learning rate. (Add a link to updater)
 * The 4 RBM models have the same cluster configuration. (Add a link to cluster configuration.) 
 * The workspace defines the path where this model’s checkpoint is stored and checkpoint_path defines the path where checkpoint is loaded. (Add a link to checkpoint.)
 * For RBM model, the weight matrix is shared by,RBMVis and RBMHid layers. We use “share_from” to denote the shared matrix.
@@ -40,6 +40,7 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
       nworkers_per_group: 1
       workspace: "examples/rbm/checkpoint/rbm2/"
     }
+For other configuration choices, please refer to [here](http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/frameworks/).
 ### RBM Layer Configuration
     layer{
       name: "RBMVis"
@@ -133,6 +134,9 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
 
 ### TrainOneBatch() Function Configuration
     alg: kCD
+
+Refer to [here](http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/train-one-batch/) for more information on different TrainOneBatch() functions.
+
 ### Run Training 
     ./bin/singa-run.sh -conf=examples/rbm/job.conf
 
