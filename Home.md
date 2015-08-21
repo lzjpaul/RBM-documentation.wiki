@@ -1,7 +1,7 @@
 
 # **Overview**
 
-This example will show you how to use SINGA to run an RBM + Autoencoder model using MNIST dataset. RBM model is a representative model for [energy models] (http://www.cs.toronto.edu/~hinton/science.pdf). In this example, we use deep autoencoder to reduce the dimensionality of data. RBM model is used here to initialize the weights of deep autoencoder.
+This example will show you how to use SINGA to run an RBM + Autoencoder model using MNIST dataset. [RBM] (http://www.cs.toronto.edu/~hinton/science.pdf) model is a representative model for energy models. In this example, we use deep autoencoder to reduce the dimensionality of data. RBM model is used here to initialize the weights of deep autoencoder.
 
 
 # Data Preparation
