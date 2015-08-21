@@ -11,12 +11,12 @@ We will use the handwritten digits data set [MNIST] (http://yann.lecun.com/exdb/
 This example consists of two stages: pre-training and fine-tuning. In the pre-training stage, we define 4 RBM models. For the first 3 RBM models, the activation probabilities of the hidden units will be used as the visible units of higher level RBM. In the fine-tuning stage, these 4 RBMs are “unfolded” to form encoder and decoder networks that initially use the same weights. 
 
 ## Pre-training Stage
-Some important fields of the RBM Layer configuration file are shown below  ([more details for layers](http://singa.incubator.apache.org/docs/layer.html)). The algorithm we choose is [contrastive divergence (kCD)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/).
-
 
 Step1: Configure a 784X1000 RBM model (RBM0, Figure 1) and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace.
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM0.PNG" align="center" width="300px"/>
 <span><strong>Figure 1. RBM0</strong></span>
+
+Some important fields of the RBM Layer configuration file are shown below  ([more details for layers](http://singa.incubator.apache.org/docs/layer.html)). The algorithm we choose is [contrastive divergence (kCD)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/).
 
 * For [updater] (http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/updater/), we use momentum and weight decay, SGD algorithm with fixed learning rate. (Add a link to updater)
 * The 4 RBM models have the same cluster configuration. (Add a link to cluster configuration.) 
