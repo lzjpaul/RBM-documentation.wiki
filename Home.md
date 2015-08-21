@@ -86,31 +86,41 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
       }
     }
 ### Linear RBM Layer Configuration
-
+    layer{
+      name: "RBMHid"
+      type: kRBMHid
+      srclayers:"RBMVis"
+      rbmhid_conf{
+        hid_dim: 30
+        gaussian: true
+      }
+      param{
+        name: "w4_1"
+        share_from: "w4"
+      }
+      param{
+        name: "rb42"
+        init{
+        type: kConstant
+        value: 0.0
+        }
+      }
+    }
 ### Linear RBM Updater Configuration
+    updater{
+        type: kSGD
+        momentum: 0.9
+        weight_decay: 0.0002
+        learning_rate{
+          base_lr: 0.001
+          type: kFixed
+        }
+    }
+
 ### TrainOneBatch() Function Configuration
-### Run Training
-    package singa;
-
-    import "common.proto";  // Record message for SINGA is defined
-    import "job.proto";     // Layer message for SINGA is defined
-
-    extend Record {
-        optional WordClassRecord wordclass = 101;
-        optional SingleWordRecord singleword = 102;
-    }
-
-    message WordClassRecord {
-        optional int32 class_index = 1; // the index of this class
-        optional int32 start = 2; // the index of the start word in this class;
-        optional int32 end = 3; // the index of the end word in this class
-    }
-
-    message SingleWordRecord {
-        optional string word = 1;
-        optional int32 word_index = 2;   // the index of this word in the vocabulary
-        optional int32 class_index = 3;   // the index of the class corresponding to this word
-    }
+    alg: kCD
+### Run Training 
+    ./bin/singa-run.sh -conf=examples/rbm/job.conf
 
 
 <img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
