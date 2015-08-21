@@ -19,9 +19,9 @@ Step1: Configure a 784X1000 RBM model (RBM0, Figure 1) and save its checkpoint t
 
 Some important fields of the RBM Layer configuration file are shown below  ([more details for layers](http://singa.incubator.apache.org/docs/layer.html)). The algorithm we choose is [contrastive divergence (kCD)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/).
 
-* For [updater] (http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/updater/), we use momentum and weight decay, SGD algorithm with fixed learning rate. (Add a link to updater)
-* The 4 RBM models have the same cluster configuration. (Add a link to cluster configuration.) 
-* The workspace defines the path where this model’s checkpoint is stored and checkpoint_path defines the path where checkpoint is loaded. (Add a link to checkpoint.)
+* For [updater] (http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/updater/), we use momentum and weight decay, SGD algorithm with fixed learning rate. 
+* The 4 RBM models have the same cluster configuration.  
+* The workspace defines the path where this model’s checkpoint is stored and checkpoint_path defines the path where [checkpoint] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/checkpoint/) is loaded.  
 * For RBM model, the weight matrix is shared by,RBMVis and RBMHid layers. We use “share_from” to denote the shared matrix.
 
 ### Updater Configuration
@@ -154,7 +154,7 @@ Refer to [here](http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/train-one-batch/)
 ## Fine-Tuning Stage
 Step1: Configure an auto encoder with 7 hidden layers (Figure 5). Load the checkpoints of previous 4 RBM models and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace
 
-Some important fields of the autoencoder configuration file are shown below. The algorithm we choose is back propagation (kBP). (Add a link to Back Propagation.) We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate.
+Some important fields of the autoencoder configuration file are shown below. The algorithm we choose is [back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/). We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate.
 ### Updater Configuration
     updater{
       type: kAdaGrad
