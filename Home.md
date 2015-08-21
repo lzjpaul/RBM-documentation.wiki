@@ -123,13 +123,20 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
     ./bin/singa-run.sh -conf=examples/rbm/job.conf
 
 
-<img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
-<span><strong>Figure 1. RNN Language Model Framework</strong></span>
+
 
 1. Step1: Configure a 784X1000 RBM model (RBM0, Figure 1) and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace.
+<img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
+<span><strong>Figure 1. RNN Language Model Framework</strong></span>
 1. Step2: Configure a 1000X500 RBM model (RBM1, Figure 2) and load the checkpoint of RBM0 from "/data/zhaojing/checkpoint/rbm0/checkpoint/step6000-worker0.bin" by configuring checkpoint_path. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm1/" by configuring workspace.
+<img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
+<span><strong>Figure 1. RNN Language Model Framework</strong></span>
 1. Step3: Configure a 500X250 RBM model (RBM2, Figure 3) and load the checkpoint of RBM1 from "/data/zhaojing/checkpoint/rbm1/checkpoint/step6000-worker0.bin" by configuring checkpoint. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm2/" by configuring.
+<img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
+<span><strong>Figure 1. RNN Language Model Framework</strong></span>
 1. Step4: Configure a 250X30 RBM model (RBM3, Figure 4) and load the checkpoint of RBM2 from "/data/zhaojing/checkpoint/rbm2/checkpoint/step6000-worker0.bin" by configuring checkpoint. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm3/" by configuring workspace. But for RBM3 model, it is a linear RBM, so we add a “gaussian” filed in the RBMHid layer and it has a much smaller learning rate.
+<img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
+<span><strong>Figure 1. RNN Language Model Framework</strong></span>
 
 ## Fine-Tuning Stage
 Some important fields of the autoencoder configuration file are shown below. The algorithm we choose is back propagation (kBP). (Add a link to Back Propagation.) We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate.
