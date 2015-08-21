@@ -95,6 +95,7 @@ For other configuration choices, please refer to [here](http://wangwei-pc.d1.com
 Step2: Configure a 1000X500 RBM model (RBM1, Figure 2) and load the checkpoint of RBM0 from "/data/zhaojing/checkpoint/rbm0/checkpoint/step6000-worker0.bin" by configuring checkpoint_path. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm1/" by configuring workspace.
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM1.PNG" align="center" width="300px"/>
 <span><strong>Figure 2. RBM1</strong></span>
+
 Step3: Configure a 500X250 RBM model (RBM2, Figure 3) and load the checkpoint of RBM1 from "/data/zhaojing/checkpoint/rbm1/checkpoint/step6000-worker0.bin" by configuring checkpoint. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm2/" by configuring.
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM2.PNG" align="center" width="300px"/>
 <span><strong>Figure 3. RBM2</strong></span>
