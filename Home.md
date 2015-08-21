@@ -152,6 +152,8 @@ Refer to [here](http://wangwei-pc.d1.comp.nus.edu.sg:4000/docs/train-one-batch/)
 
 
 ## Fine-Tuning Stage
+Step1: Configure an auto encoder with 7 hidden layers (Figure 5). Load the checkpoints of previous 4 RBM models and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace
+
 Some important fields of the autoencoder configuration file are shown below. The algorithm we choose is back propagation (kBP). (Add a link to Back Propagation.) We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate.
 ### Updater Configuration
     updater{
@@ -170,7 +172,7 @@ Some important fields of the autoencoder configuration file are shown below. The
     checkpoint_path: "examples/rbm/checkpoint/rbm3/checkpoint/step6000-worker0.bin"
 ### TrainOneBatch() Function Configuration
     alg: kBP
-1. Step1: Configure an auto encoder with 7 hidden layers (Figure 5). Load the checkpoints of previous 4 RBM models and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace
+
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/autoencoder.PNG" align="center" width="300px"/>
 <span><strong>Figure 5. Auto-Encoder</strong></span>
 
