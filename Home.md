@@ -140,6 +140,23 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
 
 ## Fine-Tuning Stage
 Some important fields of the autoencoder configuration file are shown below. The algorithm we choose is back propagation (kBP). (Add a link to Back Propagation.) We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate.
+### Updater Configuration
+    updater{
+      type: kAdaGrad
+      learning_rate{
+      base_lr: 0.01
+      type: kFixed
+      }
+    }
+### Checkpoint Configuration
+    checkpoint_after: 1000
+    checkpoint_freq: 1000
+    checkpoint_path: "examples/rbm/checkpoint/rbm0/checkpoint/step6000-worker0.bin"
+    checkpoint_path: "examples/rbm/checkpoint/rbm1/checkpoint/step6000-worker0.bin"
+    checkpoint_path: "examples/rbm/checkpoint/rbm2/checkpoint/step6000-worker0.bin"
+    checkpoint_path: "examples/rbm/checkpoint/rbm3/checkpoint/step6000-worker0.bin"
+### TrainOneBatch() Function Configuration
+    alg: kBP
 1. Step1: Configure an auto encoder with 7 hidden layers (Figure 5). Load the checkpoints of previous 4 RBM models and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace
 
 # Visualization Results
