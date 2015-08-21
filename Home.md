@@ -18,19 +18,33 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
 * The workspace defines the path where this model’s checkpoint is stored and checkpoint_path defines the path where checkpoint is loaded. (Add a link to checkpoint.)
 * For RBM model, the weight matrix is shared by,RBMVis and RBMHid layers. We use “share_from” to denote the shared matrix.
 
-      `message ClusterProto {`
-  `optional int32 nworker_groups = 1;`
-  `optional int32 nserver_groups = 2;`
-  `optional int32 nworkers_per_group = 3 [default = 1];`
-  `optional int32 nservers_per_group = 4 [default = 1];`
-  `optional int32 nworkers_per_procs = 5 [default = 1];`
-  `optional int32 nservers_per_procs = 6 [default = 1];`
+### Define your own record. 
+    package singa;
 
-  `// servers and workers in different processes?`
-  `optional bool server_worker_separate = 20 [default = false];`
+    import "common.proto";  // Record message for SINGA is defined
+    import "job.proto";     // Layer message for SINGA is defined
 
-  `......`
-`}`
+    extend Record {
+        optional WordClassRecord wordclass = 101;
+        optional SingleWordRecord singleword = 102;
+    }
+
+    message WordClassRecord {
+        optional int32 class_index = 1; // the index of this class
+        optional int32 start = 2; // the index of the start word in this class;
+        optional int32 end = 3; // the index of the end word in this class
+    }
+
+    message SingleWordRecord {
+        optional string word = 1;
+        optional int32 word_index = 2;   // the index of this word in the vocabulary
+        optional int32 class_index = 3;   // the index of the class corresponding to this word
+    }
+
+
+<img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
+<span><strong>Figure 1. RNN Language Model Framework</strong></span>
+
 1. Step1: Configure a 784X1000 RBM model (RBM0, Figure 1) and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace.
 1. Step2: Configure a 1000X500 RBM model (RBM1, Figure 2) and load the checkpoint of RBM0 from "/data/zhaojing/checkpoint/rbm0/checkpoint/step6000-worker0.bin" by configuring checkpoint_path. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm1/" by configuring workspace.
 1. Step3: Configure a 500X250 RBM model (RBM2, Figure 3) and load the checkpoint of RBM1 from "/data/zhaojing/checkpoint/rbm1/checkpoint/step6000-worker0.bin" by configuring checkpoint. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm2/" by configuring.
