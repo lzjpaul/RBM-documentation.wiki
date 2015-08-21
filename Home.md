@@ -19,11 +19,74 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
 * For RBM model, the weight matrix is shared by,RBMVis and RBMHid layers. We use “share_from” to denote the shared matrix.
 
 ### Updater Configuration
-
+    updater{
+      type: kSGD
+      momentum: 0.9
+      weight_decay: 0.0002
+      learning_rate{
+        base_lr: 0.1
+        type: kFixed
+      }
+    }
 ### Checkpoint Configuration 
+    checkpoint_after: 500
+    checkpoint_freq: 1000
+    checkpoint_path: "examples/rbm/checkpoint/rbm1/checkpoint/step6000-worker0.bin"
 ### Cluster Configuration
+    cluster {
+      nworker_groups: 1
+      nserver_groups: 1
+      nservers_per_group: 1
+      nworkers_per_group: 1
+      workspace: "examples/rbm/checkpoint/rbm2/"
+    }
 ### RBM Layer Configuration
+    layer{
+      name: "RBMVis"
+      type: kRBMVis
+      srclayers:"sigmoid2"
+      srclayers:"RBMHid"
+      rbmvis_conf{
+        num_output: 250
+      }
+      param{
+        name: "w3"
+        init{
+        type: kGaussian
+        mean: 0.0
+        std: 0.1
+        }
+      }
+      param{
+        name: "rb31"
+        init{
+        type: kConstant
+        value: 0.0
+        }
+      }
+    }
+
+    layer{
+      name: "RBMHid"
+      type: kRBMHid
+      srclayers:"RBMVis"
+      rbmhid_conf{
+        hid_dim: 250
+      }
+      param{
+        name: "w3_1"
+        share_from: "w3"
+      }
+      param{
+        name: "rb32"
+        init{
+        type: kConstant
+        value: 0.0
+        }
+      }
+    }
 ### Linear RBM Layer Configuration
+
 ### Linear RBM Updater Configuration
 ### TrainOneBatch() Function Configuration
 ### Run Training
