@@ -126,8 +126,8 @@ Some important fields of the RBM Layer (Add a link to layer desrciption) configu
 
 
 1. Step1: Configure a 784X1000 RBM model (RBM0, Figure 1) and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace.
-<img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
-<span><strong>Figure 1. RNN Language Model Framework</strong></span>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM0.PNG" align="center" width="300px"/>
+<span><strong>Figure 1. RBM0</strong></span>
 1. Step2: Configure a 1000X500 RBM model (RBM1, Figure 2) and load the checkpoint of RBM0 from "/data/zhaojing/checkpoint/rbm0/checkpoint/step6000-worker0.bin" by configuring checkpoint_path. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm1/" by configuring workspace.
 <img src="https://github.com/kaiping/RNNLM/blob/master/rnn-refine.png" align="center" width="300px"/>
 <span><strong>Figure 1. RNN Language Model Framework</strong></span>
