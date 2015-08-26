@@ -4,7 +4,7 @@ title: Example-Restricted Boltzmann Machine
 category : docs
 tags : [rbm, example]
 ---
-{% include JB/setup %}
+    {% include JB/setup %}
 
 This example uses SINGA to train 4 RBM models and one auto-encoder model over the
 [MNIST dataset](http://yann.lecun.com/exdb/mnist/). The auto-encoder model is trained
@@ -141,29 +141,29 @@ transforms the image feature using w0 and b1 learned from RBM0.
 The neural net configuration is (with layers for data layer and parser layer omittd).
 
     layer{
-        name: "Inner1"
-        type: kInnerProduct
-        srclayers:"mnist"
-        innerproduct_conf{
-          num_output: 1000
-        }
-        param{
-          name: "w0"
-          init{
-          type: kUniform
-          low:-0.05
-          high:0.05
-          }
-        }
-        param{
-          name: "b1"
-          init{
-          type: kUniform
-          low: -0.05
-          high:0.05
-          }
+      name: "Inner1"
+      type: kInnerProduct
+      srclayers:"mnist"
+      innerproduct_conf{
+        num_output: 1000
+      }
+      param{
+        name: "w0"
+        init{
+        type: kUniform
+        low:-0.05
+        high:0.05
         }
       }
+      param{
+        name: "b1"
+        init{
+        type: kUniform
+        low: -0.05
+        high:0.05
+        }
+      }
+    }
 
     layer{
       name: "Sigmoid1"
