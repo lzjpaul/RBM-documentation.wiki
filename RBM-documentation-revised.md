@@ -297,10 +297,12 @@ The neural net configuration for the top RBM and updater is
 ### Auto-encoder
 In the fine-tuning stage, the 4 RBMs are â€œunfoldedâ€ to form encoder and decoder networks that initially use the same weights.
 
-Step1: Configure an auto encoder with 7 hidden layers (Figure 5). Load the checkpoints of previous 4 RBM models and save its checkpoint to "/data/zhaojing/checkpoint/rbm0/" by configuring workspace
+Figure 5 shows the neural net structure for training autoencoder.  The algorithm we choose is [back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/). We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate. According to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), we configure a Euclidean Loss layer on the top to compute the reconstruction error. The configuration for Euclidean Loss Layer and updater is  
+ 
+    ### TrainOneBatch() Function Configuration
+    alg: kBP
 
-Some important fields of the autoencoder configuration file are shown below. The algorithm we choose is [back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/). We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate.
-### Updater Configuration
+    ### Updater Configuration
     updater{
       type: kAdaGrad
       learning_rate{
@@ -308,15 +310,22 @@ Some important fields of the autoencoder configuration file are shown below. The
       type: kFixed
       }
     }
-### Checkpoint Configuration
-    checkpoint_after: 1000
-    checkpoint_freq: 1000
+
+    ### Euclidean Loss Layer Configuration
+    layer{
+      name: "loss"
+      type:kEuclideanLoss
+      srclayers:"sigmoid8"
+      srclayers:"mnist"
+    }
+   
+To load pre-trained parameters from the 4 RBMs' checkpoint file we configure `checkpoint_path` as 
+    ### Checkpoint Configuration
     checkpoint_path: "examples/rbm/checkpoint/rbm0/checkpoint/step6000-worker0.bin"
     checkpoint_path: "examples/rbm/checkpoint/rbm1/checkpoint/step6000-worker0.bin"
     checkpoint_path: "examples/rbm/checkpoint/rbm2/checkpoint/step6000-worker0.bin"
     checkpoint_path: "examples/rbm/checkpoint/rbm3/checkpoint/step6000-worker0.bin"
-### TrainOneBatch() Function Configuration
-    alg: kBP
+
 
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/autoencoder.PNG" align="center" width="300px"/>
 <span><strong>Figure 5. Auto-Encoder</strong></span>
