@@ -136,7 +136,7 @@ Then SINGA will [checkpoint the parameters]({{ BASE_PATH }}/docs/checkpoint) int
 
 Figure 2 shows the net structure of training RBM1. It is similar to Figure 1,
 except that a layer with 500 units is added as the hidden layer of RBM1. The
-visible units of RBM1 are set to the output values a InnerProductLayer which is learned from RBM0.
+visible units of RBM1 are set to the output values of InnerProductLayer which is learned from RBM0.
 The neural net configuration is (with layers for data layer and parser layer omittd).
 
     layer{
@@ -213,7 +213,7 @@ To load w0 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path
 The workspace is changed for checkpointing w1, b2 and b3 into *SINGA_ROOT/rbm1/*.
 
 ### RBM2
-Figure 3 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible units of RBM2 are set to the values parsed from two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load w0, b1, w1, b3 from RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does, but replacing "SINGA_ROOT/rbm0/" with "SINGA_ROOT/rbm1/"
+Figure 3 shows the net structure of training RBM2. In this model, a layer with 250 units is added as the hidden layer of RBM2, and the visible units of RBM2 are set to the values parsed from two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load w0, b1, w1, b3 from RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does, but replacing "SINGA_ROOT/rbm0/" with "SINGA_ROOT/rbm1/"
 
 
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM2_new.PNG" align="center" width="300px"/>
