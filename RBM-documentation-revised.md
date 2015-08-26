@@ -221,7 +221,7 @@ To load w0 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path
     checkpoint_path: "SINGA_ROOT/rbm0/checkpoint/step6000-worker0.bin"
     workspace: "SINGA_ROOT/rbm1"
 
-The workspace is changed for checkpointing w1 and b2 into *SINGA_ROOT/rbm/1*.
+The workspace is changed for checkpointing w1, b2 and b3 into *SINGA_ROOT/rbm/1*.
 
 ### RBM2
 Figure 3 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible layer of RBM2 is replaced with two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load W0, b1, w1, b3 from RBM0 and RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does.
