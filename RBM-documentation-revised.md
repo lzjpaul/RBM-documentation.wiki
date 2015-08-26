@@ -318,6 +318,7 @@ Figure 5 shows the neural net structure for training autoencoder. [Back propagat
     }
    
 To load pre-trained parameters from the 4 RBMs' checkpoint file we configure `checkpoint_path` as 
+    
     ### Checkpoint Configuration
     checkpoint_path: "examples/rbm/checkpoint/rbm0/checkpoint/step6000-worker0.bin"
     checkpoint_path: "examples/rbm/checkpoint/rbm1/checkpoint/step6000-worker0.bin"
