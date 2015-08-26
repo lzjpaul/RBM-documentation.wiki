@@ -326,7 +326,7 @@ To load pre-trained parameters from the 4 RBMs' checkpoint file we configure `ch
     checkpoint_path: "examples/rbm/checkpoint/rbm3/checkpoint/step6000-worker0.bin"
 
 
-<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/autoencoder.PNG" align="center" width="300px"/>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/autoencoder.PNG" align="center" width="600px"/>
 <span><strong>Figure 5. Auto-Encoder</strong></span>
 
 ## Visualization Results
