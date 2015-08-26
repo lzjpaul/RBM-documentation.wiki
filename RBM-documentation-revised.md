@@ -140,81 +140,81 @@ visible layer of RBM0 is replaced with a InnerProductLayer and SigmoidLayer whic
 transforms the image feature using w1 and b1 learned from RBM0.
 The neural net configuration is (with layers for data layer and parser layer omittd).
 
-layer{
-    name: "Inner1"
-    type: kInnerProduct
-    srclayers:"mnist"
-    innerproduct_conf{
-      num_output: 1000
+    layer{
+        name: "Inner1"
+        type: kInnerProduct
+        srclayers:"mnist"
+        innerproduct_conf{
+          num_output: 1000
+        }
+        param{
+          name: "w0"
+          init{
+          type: kUniform
+          low:-0.05
+          high:0.05
+          }
+        }
+        param{
+          name: "b1"
+          init{
+          type: kUniform
+          low: -0.05
+          high:0.05
+          }
+        }
+      }
+
+    layer{
+         name: "Sigmoid1"
+         type: kSigmoid
+         srclayers:"Inner1"
     }
-    param{
-      name: "w0"
-      init{
-      type: kUniform
-      low:-0.05
-      high:0.05
+
+    layer{
+      name: "RBMVis"
+      type: kRBMVis
+      srclayers:"sigmoid1"
+      srclayers:"RBMHid"
+      rbmvis_conf{
+        num_output: 500
+      }
+      param{
+        name: "w1"
+        init{
+        type: kGaussian
+        mean: 0.0
+        std: 0.1
+        }
+      }
+      param{
+        name: "b2"
+        init{
+        type: kConstant
+        value: 0.0
+        }
       }
     }
-    param{
-      name: "b1"
-      init{
-      type: kUniform
-      low: -0.05
-      high:0.05
+
+    layer{
+      name: "RBMHid"
+      type: kRBMHid
+      srclayers:"RBMVis"
+      rbmhid_conf{
+        hid_dim: 500
+      }
+      param{
+        name: "w_1"
+        share_from: "w1"
+      }
+      param{
+        name: "b3"
+        init{
+        type: kConstant
+        value: 0.0
+        }
       }
     }
-  }
-
-  layer{
-    name: "Sigmoid1"
-    type: kSigmoid
-    srclayers:"Inner1"
-  }
-
-layer{
-  name: "RBMVis"
-  type: kRBMVis
-  srclayers:"sigmoid1"
-  srclayers:"RBMHid"
-  rbmvis_conf{
-    num_output: 500
-  }
-  param{
-    name: "w1"
-    init{
-    type: kGaussian
-    mean: 0.0
-    std: 0.1
-    }
-  }
-  param{
-    name: "b2"
-    init{
-    type: kConstant
-    value: 0.0
-    }
-  }
-}
-
-layer{
-  name: "RBMHid"
-  type: kRBMHid
-  srclayers:"RBMVis"
-  rbmhid_conf{
-    hid_dim: 500
-  }
-  param{
-    name: "w_1"
-    share_from: "w1"
-  }
-  param{
-    name: "b3"
-    init{
-    type: kConstant
-    value: 0.0
-    }
-  }
-}
 
 To load w0 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path` as,
 
