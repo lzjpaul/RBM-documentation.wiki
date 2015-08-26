@@ -102,7 +102,7 @@ These two layers are configured as,
 
 
 For RBM, the weight matrix is shared by visible and hidden layers. For instance,
-`W1` is shared by `vis` and `hid` layers shown in Figure 1. In SINGA, we can configure
+`w1` is shared by `vis` and `hid` layers shown in Figure 1. In SINGA, we can configure
 the `share_from` field to enable [parameter sharing]({{ BASE_PATH }}/docs/param)
 as shown above for the param `w1` and `w2`.
 
@@ -224,13 +224,14 @@ To load w0 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path
 The workspace is changed for checkpointing w1, b2 and b3 into *SINGA_ROOT/rbm1/*.
 
 ### RBM2
-Figure 3 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible layer of RBM2 is replaced with two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load w0, b1, w1, b3 from RBM0 and RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does.
+Figure 3 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible layer of RBM2 is replaced with two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load w0, b1, w1, b3 from RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does, but replacing *SINGA_ROOT/rbm0/* with *SINGA_ROOT/rbm1/*
+
 
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM2.PNG" align="center" width="300px"/>
 <span><strong>Figure 3. RBM2</strong></span>
 
 ### RBM3
-Figure 4 shows the net structure of training RBM3. It is similar to Figure 3, but according to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), the hidden units of the top RBM (RBM3) has stochastic real-valued states drawn from a unit vriance Gaussian whose mean is determined by the input from the RBM's logistic visible units. So we add a â€œgaussianâ€ filed in the RBMHid layer and it has a much smaller learning rate.
+Figure 4 shows the net structure of training RBM3. It is similar to Figure 3, but according to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), the hidden units of the top RBM (RBM3) has stochastic real-valued states drawn from a unit vriance Gaussian whose mean is determined by the input from the RBM's logistic visible units. So we add a `gaussian` filed in the RBMHid layer and it has a much smaller learning rate.
 The neural net configuration for the top RBM and updater is
 
     # Updater Configuration
@@ -295,7 +296,7 @@ The neural net configuration for the top RBM and updater is
 
 
 ### Auto-encoder
-In the fine-tuning stage, the 4 RBMs are â€œunfoldedâ€ to form encoder and decoder networks that initially use the same weights.
+In the fine-tuning stage, the 4 RBMs are "unfolded" to form encoder and decoder networks that initially use the same weights.
 
 Figure 5 shows the neural net structure for training autoencoder.  The algorithm we choose is [back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/). We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate. According to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), we configure a Euclidean Loss layer on the top to compute the reconstruction error. The configuration for Euclidean Loss Layer and updater is  
  
