@@ -338,19 +338,9 @@ Figure 5 shows the neural net structure for training autoencoder. [Back propagat
       }
       param{
         name: "w0"
-        init{
-        type: kUniform
-        low:-0.05
-        high:0.05
-        }
       }
       param{
         name: "b1"
-        init{
-        type: kUniform
-        low: -0.05
-        high:0.05
-        }
      }
     }
 
@@ -376,11 +366,6 @@ Figure 5 shows the neural net structure for training autoencoder. [Back propagat
       }
       param{
         name: "b0"
-        init{
-        type: kUniform
-        low: -0.05
-        high:0.05
-        }
       }
     }
 
