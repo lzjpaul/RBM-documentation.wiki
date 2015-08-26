@@ -224,23 +224,51 @@ To load w0 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path
 The workspace is changed for checkpointing w1 and b2 into *SINGA_ROOT/rbm/1*.
 
 ### RBM2
-Figure 2 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible layer of RBM2 is replaced with two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load W0, b1, w1, b3 from RBM0 and RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does.
-
- 
+Figure 3 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible layer of RBM2 is replaced with two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load W0, b1, w1, b3 from RBM0 and RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does.
 
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM2.PNG" align="center" width="300px"/>
 <span><strong>Figure 3. RBM2</strong></span>
 
 ### RBM3
-: Configure a 250X30 RBM model (RBM3, Figure 4) and load the checkpoint of RBM2 from "/data/zhaojing/checkpoint/rbm2/checkpoint/step6000-worker0.bin" by configuring checkpoint. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm3/" by configuring workspace. But for RBM3 model, it is a linear RBM, so we add a â€œgaussianâ€ filed in the RBMHid layer and it has a much smaller learning rate.
+Figure 4 shows the net structure of training RBM3. It is similar to Figure 3, but according to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), the hidden units of the top RBM (RBM3) has stochastic real-valued states drawn from a unit vriance Gaussian whose mean is determined by the input from the RBM's logistic visible units. So we add a â€œgaussianâ€ filed in the RBMHid layer and it has a much smaller learning rate.
+The neural net configuration for the top RBM and updater is
 
-<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM3.PNG" align="center" width="300px"/>
-<span><strong>Figure 4. RBM3</strong></span>
+ # Updater Configuration
+    updater{
+      type: kSGD
+      momentum: 0.9
+      weight_decay: 0.0002
+      learning_rate{
+        base_lr: 0.001
+        type: kFixed
+      }
+    }
 
+    layer{
+      name: "RBMVis"
+      type: kRBMVis
+      srclayers:"sigmoid3"
+      srclayers:"RBMHid"
+      rbmvis_conf{
+        num_output: 30
+      }
+      param{
+        name: "w3"
+        init{
+        type: kGaussian
+        mean: 0.0
+        std: 0.1
+        }
+     }
+     param{
+       name: "b6"
+       init{
+       type: kConstant
+       value: 0.0
+       }
+     }
+    }
 
-### RBM4
-
-RBM Layer Configuration
     layer{
       name: "RBMHid"
       type: kRBMHid
@@ -250,28 +278,20 @@ RBM Layer Configuration
         gaussian: true
       }
       param{
-        name: "w4_1"
-        share_from: "w4"
+        name: "w3_1"
+        share_from: "w3"
       }
       param{
-        name: "rb42"
+        name: "b7"
         init{
-        type: kConstant
-        value: 0.0
+          type: kConstant
+          value: 0.0
         }
       }
     }
-Linear RBM Updater Configuration
-    updater{
-        type: kSGD
-        momentum: 0.9
-        weight_decay: 0.0002
-        learning_rate{
-          base_lr: 0.001
-          type: kFixed
-        }
-    }
 
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM3.PNG" align="center" width="300px"/>
+<span><strong>Figure 4. RBM3</strong></span>
 
 
 ### Auto-encoder
