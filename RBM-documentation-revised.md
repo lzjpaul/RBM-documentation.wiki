@@ -222,7 +222,7 @@ Figure 3 shows the net structure of training RBM2. It is similar to Figure 2, ex
 
 ### RBM3
 Figure 4 shows the net structure of training RBM3. It is similar to Figure 3, but according to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), the hidden units of the top RBM (RBM3) have stochastic real-valued states drawn from a unit variance Gaussian whose mean is determined by the input from the RBM's logistic visible units. So we add a `gaussian` filed in the RBMHid layer to indicate whether we draw from a unit variance Gaussian to produce stochastic states. Also, this RBM has a much smaller learning rate (0.001).
-The neural net configuration for the RBM3 and the updating protocol is
+The neural net configuration for the RBM3 and the updating protocol is (with layers for data layer and parser layer omittd).
 
     # Updater Configuration
     updater{
@@ -286,7 +286,7 @@ The neural net configuration for the RBM3 and the updating protocol is
 
 
 ### Auto-encoder
-In the fine-tuning stage, the 4 RBMs are "unfolded" to form encoder and decoder networks that initially use the same weights.
+In the fine-tuning stage, the 4 RBMs are "unfolded" to form encoder and decoder networks that are initialized using the previous 4 RBMs.
 
 Figure 5 shows the neural net structure for training autoencoder. [Back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/) is configured ad the algorithm for TrainOneBatch. We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate. According to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), we configure a Euclidean Loss layer on the top to compute the reconstruction error. The neural net configuration is (with some of the middle layers omittd).
 
