@@ -166,9 +166,9 @@ The neural net configuration is (with layers for data layer and parser layer omi
       }
 
     layer{
-         name: "Sigmoid1"
-         type: kSigmoid
-         srclayers:"Inner1"
+      name: "Sigmoid1"
+      type: kSigmoid
+      srclayers:"Inner1"
     }
 
     layer{
