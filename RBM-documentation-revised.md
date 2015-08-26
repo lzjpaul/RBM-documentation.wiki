@@ -288,7 +288,7 @@ The neural net configuration for the RBM3 and the updating protocol is
 ### Auto-encoder
 In the fine-tuning stage, the 4 RBMs are "unfolded" to form encoder and decoder networks that initially use the same weights.
 
-Figure 5 shows the neural net structure for training autoencoder. [Back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/) is configured ad the algorithm for TrainOneBatch. We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate. According to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), we configure a Euclidean Loss layer on the top to compute the reconstruction error. The configuration for Euclidean Loss Layer and updater is  
+Figure 5 shows the neural net structure for training autoencoder. [Back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/) is configured ad the algorithm for TrainOneBatch. We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate. According to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), we configure a Euclidean Loss layer on the top to compute the reconstruction error. The neural net configuration is (with some of the middle layers omittd).
 
     ### Updater Configuration
     updater{
@@ -299,6 +299,95 @@ Figure 5 shows the neural net structure for training autoencoder. [Back propagat
       }
     }
 
+    layer {
+      name: "data"
+      type: kShardData
+      sharddata_conf {
+        path: "examples/rbm/mnist_train_shard"
+        batchsize: 1000
+      }
+      exclude: kTest
+    }
+
+    layer {
+      name: "data"
+      type: kShardData
+      sharddata_conf {
+        path: "examples/rbm/mnist_test_shard"
+        batchsize: 1000
+      }
+      exclude: kTrain
+    }
+
+    layer{
+      name:"mnist"
+      type: kMnist
+      srclayers: "data"
+      mnist_conf {
+        norm_a: 255
+        norm_b: 0
+      }
+    }
+
+    layer{
+      name: "fc1"
+      type: kInnerProduct
+      srclayers:"mnist"
+      innerproduct_conf{
+        num_output: 1000
+      }
+      param{
+        name: "w1"
+        init{
+        type: kUniform
+        low:-0.05
+        high:0.05
+        }
+      }
+      param{
+        name: "rb12"
+        init{
+        type: kUniform
+        low: -0.05
+        high:0.05
+        }
+     }
+    }
+
+  layer{
+    name: "sigmoid1"
+    type: kSigmoid
+    srclayers:"fc1"
+  }
+
+layer{
+    name: "fc8"
+    type: kInnerProduct
+    srclayers:"sigmoid7"
+    innerproduct_conf{
+      num_output: 784
+      transpose: true
+    }
+    param{
+      name: "w8"
+      share_from: "w1"
+    }
+    param{
+      name: "rb11"
+      init{
+      type: kUniform
+      low: -0.05
+      high:0.05
+      }
+    }
+
+  }
+
+  layer{
+    name: "sigmoid8"
+    type: kSigmoid
+    srclayers:"fc8"
+  }
     ### Euclidean Loss Layer Configuration
     layer{
       name: "loss"
