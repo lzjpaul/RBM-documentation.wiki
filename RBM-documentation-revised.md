@@ -102,9 +102,9 @@ These two layers are configured as,
 
 
 For RBM, the weight matrix is shared by visible and hidden layers. For instance,
-`w1` is shared by `vis` and `hid` layers shown in Figure 1. In SINGA, we can configure
+`w0` is shared by `vis` and `hid` layers shown in Figure 1. In SINGA, we can configure
 the `share_from` field to enable [parameter sharing]({{ BASE_PATH }}/docs/param)
-as shown above for the param `w1` and `w2`.
+as shown above for the param `w0` and `w0_`.
 
 [Contrastive Divergence]({{ BASE_PATH }}/docs/train-one-batch/#contrastive-divergence)
 is configured as the algorithm for [TrainOneBatch]({{ BASE_PATH }}/docs/train-one-batch).
