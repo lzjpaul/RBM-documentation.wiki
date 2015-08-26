@@ -136,8 +136,8 @@ Then SINGA will [checkpoint the parameters]({{ BASE_PATH }}/docs/checkpoint) int
 
 Figure 2 shows the net structure of training RBM1. It is similar to Figure 1,
 except that a layer with 500 units is added as the hidden layer of RBM1, and the
-visible layer of RBM0 is replaced with a InnerProductLayer and SigmoidLayer which
-transforms the image feature using w1 and b1 learned from RBM0.
+visible layer of RBM1 is replaced with a InnerProductLayer and SigmoidLayer which
+transforms the image feature using w0 and b1 learned from RBM0.
 The neural net configuration is (with layers for data layer and parser layer omittd).
 
     layer{
@@ -224,12 +224,7 @@ To load w0 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path
 The workspace is changed for checkpointing w1 and b2 into *SINGA_ROOT/rbm/1*.
 
 ### RBM2
-Figure 2 shows the net structure of training RBM2. One
-
-Step2: Configure a 1000X500 RBM model (RBM1, Figure 2) and load the checkpoint
-of RBM0 from "/data/zhaojing/checkpoint/rbm0/checkpoint/step6000-worker0.bin"
-by configuring checkpoint_path. Also it should save its checkpoint to
-"/data/zhaojing/checkpoint/rbm1/" by configuring workspace.
+Figure 2 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible layer of RBM2 is replaced with two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. 
 
 * The workspace defines the path where this modelâ€™s checkpoint is stored and checkpoint_path defines the path where [checkpoint] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/checkpoint/) is loaded.
 
