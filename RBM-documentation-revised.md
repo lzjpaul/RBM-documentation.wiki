@@ -224,18 +224,9 @@ To load w0 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path
 The workspace is changed for checkpointing w1 and b2 into *SINGA_ROOT/rbm/1*.
 
 ### RBM2
-Figure 2 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible layer of RBM2 is replaced with two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. 
+Figure 2 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible layer of RBM2 is replaced with two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load W0, b1, w1, b3 from RBM0 and RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does.
 
-* The workspace defines the path where this modelâ€™s checkpoint is stored and checkpoint_path defines the path where [checkpoint] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/checkpoint/) is loaded.
-
-Checkpoint Configuration
-    checkpoint_after: 500
-    checkpoint_freq: 1000
-Run Training
-    ./bin/singa-run.sh -conf=examples/rbm/job.conf
-
-
-Configure a 500X250 RBM model (RBM2, Figure 3) and load the checkpoint of RBM1 from "/data/zhaojing/checkpoint/rbm1/checkpoint/step6000-worker0.bin" by configuring checkpoint. Also it should save its checkpoint to "/data/zhaojing/checkpoint/rbm2/" by configuring.
+ 
 
 <img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM2.PNG" align="center" width="300px"/>
 <span><strong>Figure 3. RBM2</strong></span>
