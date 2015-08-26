@@ -87,7 +87,7 @@ These two layers are configured as,
         hid_dim: 1000
       }
       param{
-        name: "w0_1"
+        name: "w0_"
         share_from: "w0"
       }
       param{
@@ -204,7 +204,7 @@ The neural net configuration is (with layers for data layer and parser layer omi
         hid_dim: 500
       }
       param{
-        name: "w_1"
+        name: "w1_"
         share_from: "w1"
       }
       param{
@@ -279,7 +279,7 @@ The neural net configuration for the RBM3 and the updating protocol is
         gaussian: true
       }
       param{
-        name: "w3_1"
+        name: "w3_"
         share_from: "w3"
       }
       param{
