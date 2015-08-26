@@ -149,19 +149,9 @@ The neural net configuration is (with layers for data layer and parser layer omi
       }
       param{
         name: "w0"
-        init{
-        type: kUniform
-        low:-0.05
-        high:0.05
-        }
       }
       param{
         name: "b1"
-        init{
-        type: kUniform
-        low: -0.05
-        high:0.05
-        }
       }
     }
 
