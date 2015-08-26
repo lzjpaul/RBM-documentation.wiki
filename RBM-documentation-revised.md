@@ -233,7 +233,7 @@ Figure 3 shows the net structure of training RBM2. It is similar to Figure 2, ex
 Figure 4 shows the net structure of training RBM3. It is similar to Figure 3, but according to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), the hidden units of the top RBM (RBM3) has stochastic real-valued states drawn from a unit vriance Gaussian whose mean is determined by the input from the RBM's logistic visible units. So we add a â€œgaussianâ€ filed in the RBMHid layer and it has a much smaller learning rate.
 The neural net configuration for the top RBM and updater is
 
- # Updater Configuration
+    # Updater Configuration
     updater{
       type: kSGD
       momentum: 0.9
