@@ -45,7 +45,7 @@ The fine-tuning phase trains the auto-encoder by,
 
 ### RBM0
 
-<img src="{img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM0.PNG" align="center" width="300px"/>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM0.PNG" align="center" width="300px"/>
 <span><strong>Figure 1 - RBM0.</strong></span>
 
 The neural net structure for training RBM0 is shown in Figure 1.
@@ -131,7 +131,7 @@ For example, if we configure it as,
 Then SINGA will [checkpoint the parameters]({{ BASE_PATH }}/docs/checkpoint) into *SINGA_ROOT/rbm0/*.
 
 ### RBM1
-<img src="{img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM1.PNG" align="center" width="300px"/>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM1.PNG" align="center" width="300px"/>
 <span><strong>Figure 2 - RBM1</strong></span>
 
 Figure 2 shows the net structure of training RBM1. It is similar to Figure 1,
