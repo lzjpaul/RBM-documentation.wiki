@@ -135,9 +135,8 @@ Then SINGA will [checkpoint the parameters]({{ BASE_PATH }}/docs/checkpoint) int
 <span><strong>Figure 2 - RBM1</strong></span>
 
 Figure 2 shows the net structure of training RBM1. It is similar to Figure 1,
-except that a layer with 500 units is added as the hidden layer of RBM1, and the
-visible units of RBM1 are set to the values parsed from a InnerProductLayer and SigmoidLayer which
-transforms the image feature using w0 and b1 learned from RBM0.
+except that a layer with 500 units is added as the hidden layer of RBM1. The
+visible units of RBM1 are set to the output values a InnerProductLayer which is learned from RBM0.
 The neural net configuration is (with layers for data layer and parser layer omittd).
 
     layer{
