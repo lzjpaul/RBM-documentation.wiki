@@ -298,10 +298,7 @@ The neural net configuration for the RBM3 and the updating protocol is
 ### Auto-encoder
 In the fine-tuning stage, the 4 RBMs are "unfolded" to form encoder and decoder networks that initially use the same weights.
 
-Figure 5 shows the neural net structure for training autoencoder.  The algorithm we choose is [back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/). We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate. According to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), we configure a Euclidean Loss layer on the top to compute the reconstruction error. The configuration for Euclidean Loss Layer and updater is  
- 
-    ### TrainOneBatch() Function Configuration
-    alg: kBP
+Figure 5 shows the neural net structure for training autoencoder. [Back propagation (kBP)] (http://www.comp.nus.edu.sg/~dbsystem/singa//docs/train-one-batch/) is configured ad the algorithm for TrainOneBatch. We use the same cluster configuration as RBM models. For updater, we use AdaGradient algorithm with fixed learning rate. According to [Hinton's science paper](http://www.cs.toronto.edu/~hinton/science.pdf), we configure a Euclidean Loss layer on the top to compute the reconstruction error. The configuration for Euclidean Loss Layer and updater is  
 
     ### Updater Configuration
     updater{
