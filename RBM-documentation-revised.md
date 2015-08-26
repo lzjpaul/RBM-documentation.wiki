@@ -45,7 +45,7 @@ The fine-tuning phase trains the auto-encoder by,
 
 ### RBM0
 
-<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM0.PNG" align="center" width="300px"/>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM0_new.PNG" align="center" width="300px"/>
 <span><strong>Figure 1 - RBM0.</strong></span>
 
 The neural net structure for training RBM0 is shown in Figure 1.
@@ -131,7 +131,7 @@ For example, if we configure it as,
 Then SINGA will [checkpoint the parameters]({{ BASE_PATH }}/docs/checkpoint) into *SINGA_ROOT/rbm0/*.
 
 ### RBM1
-<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM1.PNG" align="center" width="300px"/>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM1_new.PNG" align="center" width="300px"/>
 <span><strong>Figure 2 - RBM1</strong></span>
 
 Figure 2 shows the net structure of training RBM1. It is similar to Figure 1,
@@ -227,7 +227,7 @@ The workspace is changed for checkpointing w1, b2 and b3 into *SINGA_ROOT/rbm1/*
 Figure 3 shows the net structure of training RBM2. It is similar to Figure 2, except that a layer with 250 units is added as the hidden layer of RBM2, and the visible units of RBM2 are set to the values parsed from two sets of InnerProduct and SigmoidLayer which transform the image feature using parameters learned from RBM0 and RBM1. To load w0, b1, w1, b3 from RBM1's checkpoint files, we should configure the `checkpoint_path` as RBM1 does, but replacing "SINGA_ROOT/rbm0/" with "SINGA_ROOT/rbm1/"
 
 
-<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM2.PNG" align="center" width="300px"/>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM2_new.PNG" align="center" width="300px"/>
 <span><strong>Figure 3. RBM2</strong></span>
 
 ### RBM3
@@ -291,7 +291,7 @@ The neural net configuration for the RBM3 and the updating protocol is
       }
     }
 
-<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM3.PNG" align="center" width="300px"/>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/RBM3_new.PNG" align="center" width="300px"/>
 <span><strong>Figure 4. RBM3</strong></span>
 
 
@@ -326,7 +326,7 @@ To load pre-trained parameters from the 4 RBMs' checkpoint file we configure `ch
     checkpoint_path: "examples/rbm/checkpoint/rbm3/checkpoint/step6000-worker0.bin"
 
 
-<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/autoencoder.PNG" align="center" width="800px"/>
+<img src="https://github.com/lzjpaul/incubator-singa/blob/feature-cdrbm-convcommenreb/autoencoder_new.PNG" align="center" width="800px"/>
 <span><strong>Figure 5. Auto-Encoder</strong></span>
 
 ## Visualization Results
