@@ -57,13 +57,13 @@ These two layers are configured as,
     layer{
       name: "RBMVis"
       type: kRBMVis
-      srclayers:"sigmoid2"
+      srclayers:"mnist"
       srclayers:"RBMHid"
       rbmvis_conf{
-        num_output: 250
+        num_output: 1000
       }
       param{
-        name: "w3"
+        name: "w0"
         init{
           type: kGaussian
           mean: 0.0
@@ -71,7 +71,7 @@ These two layers are configured as,
         }
       }
       param{
-        name: "rb31"
+        name: "b0"
         init{
           type: kConstant
           value: 0.0
@@ -84,14 +84,14 @@ These two layers are configured as,
       type: kRBMHid
       srclayers:"RBMVis"
       rbmhid_conf{
-        hid_dim: 250
+        hid_dim: 1000
       }
       param{
-        name: "w3_1"
-        share_from: "w3"
+        name: "w0_1"
+        share_from: "w0"
       }
       param{
-        name: "rb32"
+        name: "b1"
         init{
           type: kConstant
           value: 0.0
@@ -140,15 +140,88 @@ visible layer of RBM0 is replaced with a InnerProductLayer and SigmoidLayer whic
 transforms the image feature using w1 and b1 learned from RBM0.
 The neural net configuration is (with layers for data layer and parser layer omittd).
 
-      xxxxx
+layer{
+    name: "Inner1"
+    type: kInnerProduct
+    srclayers:"mnist"
+    innerproduct_conf{
+      num_output: 1000
+    }
+    param{
+      name: "w0"
+      init{
+      type: kUniform
+      low:-0.05
+      high:0.05
+      }
+    }
+    param{
+      name: "b1"
+      init{
+      type: kUniform
+      low: -0.05
+      high:0.05
+      }
+    }
+  }
 
-To load w1 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path` as,
+  layer{
+    name: "Sigmoid1"
+    type: kSigmoid
+    srclayers:"Inner1"
+  }
 
-    #zhaojing: add config
+layer{
+  name: "RBMVis"
+  type: kRBMVis
+  srclayers:"sigmoid1"
+  srclayers:"RBMHid"
+  rbmvis_conf{
+    num_output: 500
+  }
+  param{
+    name: "w1"
+    init{
+    type: kGaussian
+    mean: 0.0
+    std: 0.1
+    }
+  }
+  param{
+    name: "b2"
+    init{
+    type: kConstant
+    value: 0.0
+    }
+  }
+}
+
+layer{
+  name: "RBMHid"
+  type: kRBMHid
+  srclayers:"RBMVis"
+  rbmhid_conf{
+    hid_dim: 500
+  }
+  param{
+    name: "w_1"
+    share_from: "w1"
+  }
+  param{
+    name: "b3"
+    init{
+    type: kConstant
+    value: 0.0
+    }
+  }
+}
+
+To load w0 and b1 from RBM0's checkpoint file, we configure the `checkpoint_path` as,
+
     checkpoint_path: "SINGA_ROOT/rbm0/checkpoint/step6000-worker0.bin"
     workspace: "SINGA_ROOT/rbm1"
 
-The workspace is changed for checkpointing w2 and b2 into *SINGA_ROOT/rbm1*.
+The workspace is changed for checkpointing w1 and b2 into *SINGA_ROOT/rbm/1*.
 
 ### RBM2
 Figure 2 shows the net structure of training RBM2. One
