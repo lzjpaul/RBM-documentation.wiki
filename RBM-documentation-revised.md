@@ -330,14 +330,14 @@ Figure 5 shows the neural net structure for training autoencoder. [Back propagat
     }
 
     layer{
-      name: "fc1"
+      name: "Inner1"
       type: kInnerProduct
       srclayers:"mnist"
       innerproduct_conf{
         num_output: 1000
       }
       param{
-        name: "w1"
+        name: "w0"
         init{
         type: kUniform
         low:-0.05
@@ -345,7 +345,7 @@ Figure 5 shows the neural net structure for training autoencoder. [Back propagat
         }
       }
       param{
-        name: "rb12"
+        name: "b1"
         init{
         type: kUniform
         low: -0.05
@@ -354,40 +354,42 @@ Figure 5 shows the neural net structure for training autoencoder. [Back propagat
      }
     }
 
-  layer{
-    name: "sigmoid1"
-    type: kSigmoid
-    srclayers:"fc1"
-  }
+    layer{
+      name: "sigmoid1"
+      type: kSigmoid
+      srclayers:"Inner1"
+    }
+    
+    ...
 
-layer{
-    name: "fc8"
-    type: kInnerProduct
-    srclayers:"sigmoid7"
-    innerproduct_conf{
-      num_output: 784
-      transpose: true
-    }
-    param{
-      name: "w8"
-      share_from: "w1"
-    }
-    param{
-      name: "rb11"
-      init{
-      type: kUniform
-      low: -0.05
-      high:0.05
+    layer{
+      name: "Inner8"
+      type: kInnerProduct
+      srclayers:"sigmoid7"
+      innerproduct_conf{
+        num_output: 784
+        transpose: true
+      }
+      param{
+        name: "w8"
+        share_from: "w1"
+      }
+      param{
+        name: "b0"
+        init{
+        type: kUniform
+        low: -0.05
+        high:0.05
+        }
       }
     }
 
-  }
+    layer{
+      name: "sigmoid8"
+      type: kSigmoid
+      srclayers:"Inner8"
+    }
 
-  layer{
-    name: "sigmoid8"
-    type: kSigmoid
-    srclayers:"fc8"
-  }
     ### Euclidean Loss Layer Configuration
     layer{
       name: "loss"
